@@ -155,14 +155,8 @@ class LCAppModel: ObservableObject, Hashable {
     }
     
     public var shouldLaunchInMultitaskMode : Bool {
-        get {
-            if #available(iOS 16.0, *) {
-                return uiIsMultitaskModeSpecificed == .yes ||
-                (uiIsMultitaskModeSpecificed == .default && UserDefaults.standard.bool(forKey: "LCLaunchInMultitaskMode"))
-            } else {
-                return false
-            }
-        }
+        // Multitask feature removed in this build.
+        return false
     }
     
     @Published var supportedLanguages : [String]?
@@ -245,7 +239,7 @@ class LCAppModel: ObservableObject, Hashable {
         let currentDataFolder = containerFolderName ?? uiSelectedContainer?.folderName
         
         let classicMode = appInfo.defaultClassicMode
-        let multitask = classicMode == 0 ? (multitask ?? shouldLaunchInMultitaskMode) : false
+        let multitask = false // Multitask feature removed in this build.
         
         if MultitaskManager.isMultitasking() || multitask,
            let currentDataFolder {
