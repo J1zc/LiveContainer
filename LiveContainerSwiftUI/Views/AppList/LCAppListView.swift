@@ -72,6 +72,7 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
     @State private var isNavigationActive = false
     
     @State private var helpPresent = false
+    @State private var settingsPresent = false
     
     @State private var customSortViewPresent = false
     
@@ -234,26 +235,14 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
                     }
                 }
                 ToolbarItem(placement: .topBarLeading) {
-                    if(UserDefaults.sideStoreExist()) {
-                        Button {
-                            LCUtils.openSideStore(delegate: self)
-                        } label: {
-                            IconImageView(icon: BuiltInSideStoreAppInfo.shared.iconIsDarkIcon(darkModeIcon))
-                                .frame(width: UIFont.preferredFont(forTextStyle: .body).lineHeight, height: UIFont.preferredFont(forTextStyle: .body).lineHeight)
-
-                        }
-                    } else {
-                        Button("Help", systemImage: "questionmark") {
-                            helpPresent = true
-                        }
-                    }
-                    
-
+                    Button("lc.appList.openLink".loc, systemImage: "link", action: {
+                        Task { await onOpenWebViewTapped() }
+                    })
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("lc.appList.openLink".loc, systemImage: "link", action: {
-                        Task { await onOpenWebViewTapped() }
+                    Button("lc.tabView.settings".loc, systemImage: "gearshape.fill", action: {
+                        settingsPresent = true
                     })
                 }
                 
@@ -391,6 +380,18 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
         }
         .sheet(isPresented: $helpPresent) {
             LCHelpView(isPresent: $helpPresent)
+        }
+        .sheet(isPresented: $settingsPresent, onDismiss: {
+            if sharedModel.selectedTab == .settings {
+                sharedModel.selectedTab = .apps
+            }
+        }) {
+            LCSettingsView()
+        }
+        .onChange(of: sharedModel.selectedTab) { tab in
+            if tab == .settings {
+                settingsPresent = true
+            }
         }
         .sheet(isPresented: $customSortViewPresent) {
             LCCustomSortView()
