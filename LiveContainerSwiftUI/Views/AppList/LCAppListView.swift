@@ -241,12 +241,6 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("lc.tabView.settings".loc, systemImage: "gearshape.fill", action: {
-                        settingsPresent = true
-                    })
-                }
-                
-                ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         Picker("Sort by", selection: $sharedAppSortManager.appSortType) {
                             ForEach(AppSortType.allCases, id: \.self) { sortType in
@@ -271,6 +265,12 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
                     } label: {
                         Label("Sort by", systemImage: "line.3.horizontal.decrease.circle")
                     }
+                }
+                
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("lc.tabView.settings".loc, systemImage: "gearshape.fill", action: {
+                        settingsPresent = true
+                    })
                 }
             }
         }
