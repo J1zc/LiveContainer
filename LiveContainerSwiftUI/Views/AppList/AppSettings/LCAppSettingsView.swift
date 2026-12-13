@@ -63,35 +63,6 @@ struct LCAppSettingsView: View {
                         .foregroundColor(.gray)
                         .multilineTextAlignment(.trailing)
                 }
-                if !model.uiIsShared {
-                    Menu {
-                        Picker(selection: $model.uiTweakFolder , label: Text("")) {
-                            Label("lc.common.none".loc, systemImage: "nosign").tag(Optional<String>(nil))
-                            ForEach(sharedModel.tweakFolderNames, id:\.self) { folderName in
-                                Text(folderName).tag(Optional(folderName))
-                            }
-                        }
-                    } label: {
-                        HStack {
-                            Text("lc.appSettings.tweakFolder".loc)
-                                .foregroundColor(.primary)
-                            Spacer()
-                            Text(model.uiTweakFolder == nil ? "None" : model.uiTweakFolder!)
-                                .multilineTextAlignment(.trailing)
-                        }
-                    }
-                    
-                    
-                } else {
-                    HStack {
-                        Text("lc.appSettings.tweakFolder".loc)
-                            .foregroundColor(.primary)
-                        Spacer()
-                        Text(model.uiTweakFolder == nil ? "lc.common.none".loc : model.uiTweakFolder!)
-                            .foregroundColor(.gray)
-                            .multilineTextAlignment(.trailing)
-                    }
-                }
                 
                 if !model.uiIsShared {
                     if LCUtils.isAppGroupAltStoreLike() || LCUtils.store() == .ADP {
@@ -242,17 +213,6 @@ struct LCAppSettingsView: View {
                 }
             }
             
-            if #available(iOS 16.0, *) {
-                Section {
-                    Picker(selection: $model.uiIsMultitaskModeSpecificed) {
-                        Text("lc.common.default".loc).tag(MultitaskSpecified.default)
-                        Text("lc.common.no".loc).tag(MultitaskSpecified.no)
-                        Text("lc.common.yes".loc).tag(MultitaskSpecified.yes)
-                    } label: {
-                        Text("lc.appBanner.multitask".loc)
-                    }
-                }
-            }
             
             Section {
                 NavigationLink {
@@ -339,15 +299,6 @@ struct LCAppSettingsView: View {
                     Text("lc.appSettings.hideLiveContainer".loc)
                 }
 
-                Toggle(isOn: $model.uiDontInjectTweakLoader) {
-                    Text("lc.appSettings.dontInjectTweakLoader".loc)
-                }.disabled(model.uiTweakLoaderInjectFailed)
-                
-                if model.uiDontInjectTweakLoader {
-                    Toggle(isOn: $model.uiDontLoadTweakLoader) {
-                        Text("lc.appSettings.dontLoadTweakLoader".loc)
-                    }
-                }
                 
             } footer: {
                 Text("lc.appSettings.hideLiveContainerDesc".loc)
