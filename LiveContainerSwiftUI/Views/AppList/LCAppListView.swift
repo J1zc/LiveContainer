@@ -432,7 +432,7 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
                 Task { await installFromUrl(urlStr: installUrl.absoluteString) }
             }
         }
-        .searchable(text: $searchContext.query)
+        .searchable(text: $searchContext.query, placement: .navigationBarDrawer(displayMode: .automatic))
 
     }
     
